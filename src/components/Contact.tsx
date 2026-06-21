@@ -1,17 +1,97 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  // Offset the evading ball button gets pushed to when the mouse nears it
+  const [dodge, setDodge] = useState({ x: 0, y: 0 })
+  const btnRef = useRef<HTMLButtonElement>(null)
+  // Fixed-size wrapper — its centre is the ball's resting "home" position,
+  // which never moves even while the ball itself is translated away.
+  const homeRef = useRef<HTMLDivElement>(null)
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Web3Forms access key (set NEXT_PUBLIC_WEB3FORMS_KEY in .env.local)
+  const ACCESS_KEY =
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY || 'a55c0d85-d752-495e-b513-15809f7abb1b'
+
+  // Button is only active once the required fields are filled
+  const ready =
+    form.name.trim() !== '' && form.email.trim() !== '' && form.message.trim() !== ''
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 3000)
-    setForm({ name: '', email: '', subject: '', message: '' })
+    if (!ready || sending) return
+    setSending(true)
+    setError('')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          name: form.name,
+          email: form.email,
+          subject: form.subject || `Portfolio orqali yangi xabar — ${form.name}`,
+          message: form.message,
+          from_name: 'Portfolio Contact Form',
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setSubmitted(true)
+        setDodge({ x: 0, y: 0 })
+        setForm({ name: '', email: '', subject: '', message: '' })
+        setTimeout(() => setSubmitted(false), 4000)
+      } else {
+        setError(data.message || "Xabar yuborilmadi. Qaytadan urinib ko'ring.")
+      }
+    } catch {
+      setError("Tarmoq xatosi. Internetni tekshirib, qaytadan urinib ko'ring.")
+    } finally {
+      setSending(false)
+    }
   }
+
+  // While disabled, the ball runs away from the cursor anywhere on screen.
+  // Tracked on window (not just the form) so it dodges even when it flees
+  // outside the form bounds — otherwise mousemove events stop arriving.
+  useEffect(() => {
+    if (ready) {
+      setDodge({ x: 0, y: 0 })
+      return
+    }
+    const RADIUS = 130 // start fleeing when the cursor is this close (px)
+    const onMove = (e: MouseEvent) => {
+      const home = homeRef.current
+      if (!home) return
+      const rect = home.getBoundingClientRect()
+      // resting centre of the ball (wrapper centre — never moves)
+      const hx = rect.left + rect.width / 2
+      const hy = rect.top + rect.height / 2
+      // current ball centre = home + present offset
+      setDodge((prev) => {
+        const cx = hx + prev.x
+        const cy = hy + prev.y
+        const dx = e.clientX - cx
+        const dy = e.clientY - cy
+        const dist = Math.hypot(dx, dy) || 0.001
+        if (dist >= RADIUS) return prev
+        const force = (RADIUS - dist) * 1.7
+        const nx = prev.x - (dx / dist) * force
+        const ny = prev.y - (dy / dist) * force
+        return {
+          x: Math.max(-150, Math.min(150, nx)),
+          y: Math.max(-110, Math.min(110, ny)),
+        }
+      })
+    }
+    window.addEventListener('mousemove', onMove)
+    return () => window.removeEventListener('mousemove', onMove)
+  }, [ready])
 
   const inputClass =
     'w-full px-4 py-3 rounded-xl text-sm text-slate-200 placeholder-slate-600 focus:outline-none transition-all duration-200'
@@ -202,19 +282,67 @@ export default function Contact() {
                     onBlur={(e) => Object.assign(e.target.style, inputStyle)}
                   />
                 </div>
-                <button
-                  type="submit"
-                  className="w-full py-3 rounded-xl font-semibold text-white text-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-xl flex items-center justify-center gap-2"
-                  style={{
-                    background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
-                    boxShadow: '0 0 25px rgba(124,58,237,0.35)',
-                  }}
-                >
-                  Xabar Yuborish
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                  </svg>
-                </button>
+                {/* Send button: small round ball while disabled, evades the
+                    cursor and rolls; expands into a normal button once ready */}
+                <div ref={homeRef} className="flex justify-center pt-1" style={{ minHeight: 52 }}>
+                  <button
+                    ref={btnRef}
+                    type="submit"
+                    aria-disabled={!ready}
+                    aria-label="Xabar Yuborish"
+                    className="font-semibold text-white text-sm flex items-center justify-center gap-2 overflow-hidden"
+                    style={{
+                      background: 'linear-gradient(135deg, #7c3aed, #06b6d4)',
+                      width: ready ? '100%' : '44px',
+                      height: ready ? '48px' : '44px',
+                      borderRadius: ready ? '12px' : '9999px',
+                      opacity: ready ? 1 : 0.85,
+                      cursor: ready ? 'pointer' : 'not-allowed',
+                      // While disabled, let the cursor pass through so it can
+                      // never "catch" the ball — dodging is tracked on window
+                      pointerEvents: ready ? 'auto' : 'none',
+                      transform: ready
+                        ? 'translate(0,0) rotate(0deg)'
+                        : `translate(${dodge.x}px, ${dodge.y}px) rotate(${dodge.x * 2}deg)`,
+                      boxShadow: ready
+                        ? '0 0 25px rgba(124,58,237,0.35)'
+                        : '0 6px 16px rgba(124,58,237,0.4)',
+                      transition:
+                        'width 0.35s cubic-bezier(0.34,1.56,0.64,1), height 0.35s cubic-bezier(0.34,1.56,0.64,1), border-radius 0.35s ease, transform 0.25s cubic-bezier(0.22,1,0.36,1), opacity 0.3s ease',
+                    }}
+                  >
+                    {ready ? (
+                      sending ? (
+                        <>
+                          <svg className="w-4 h-4 shrink-0 animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                          </svg>
+                          <span className="whitespace-nowrap">Yuborilmoqda...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="whitespace-nowrap">Xabar Yuborish</span>
+                          <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                          </svg>
+                        </>
+                      )
+                    ) : (
+                      <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                      </svg>
+                    )}
+                  </button>
+                </div>
+                {!ready && (
+                  <p className="text-center text-[11px] text-slate-500 -mt-1">
+                    Ism, email va xabarni to'ldiring — tugma faollashadi
+                  </p>
+                )}
+                {error && (
+                  <p className="text-center text-[11px] text-red-400 -mt-1">{error}</p>
+                )}
               </form>
             )}
           </div>

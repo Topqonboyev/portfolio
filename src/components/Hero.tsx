@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Magnetic from './Magnetic'
 
 const codeLines = [
   { indent: 0, content: [{ type: 'comment', text: '// Creative Developer' }] },
@@ -38,6 +39,7 @@ const socials = [
   {
     name: 'GitHub',
     href: 'https://github.com/Topqonbayev-Umurzoq',
+    brand: '#ffffff',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
         <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -47,6 +49,7 @@ const socials = [
   {
     name: 'Telegram',
     href: 'https://t.me/TOPQONBAYEV_UMURZOQ',
+    brand: '#229ED9',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
         <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.18 1.897-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.064-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212-.07-.063-.174-.041-.249-.024-.106.024-1.793 1.14-5.062 3.345-.479.328-.913.488-1.301.479-.428-.009-1.252-.242-1.865-.44-.752-.244-1.349-.373-1.297-.787.027-.216.327-.437.898-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.357 4.025-1.594 4.476-1.6.099-.001.321.022.464.139.119.099.152.232.169.327.022.114.038.314.022.514z" />
@@ -56,6 +59,7 @@ const socials = [
   {
     name: 'Instagram',
     href: 'https://instagram.com/TOPQONBAYEV_UMURZOQ',
+    brand: '#E1306C',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
         <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
@@ -65,6 +69,7 @@ const socials = [
   {
     name: 'YouTube',
     href: 'https://youtube.com/@Umurzoq_uz',
+    brand: '#FF0000',
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -78,6 +83,45 @@ const stats = [
   { value: '4+', label: 'Loyihalar' },
   { value: '100%', label: 'Motivatsiya' },
 ]
+
+function SocialButton({ social }: { social: typeof socials[0] }) {
+  const [hovered, setHovered] = useState(false)
+
+  return (
+    <a
+      href={social.href}
+      aria-label={social.name}
+      target="_blank"
+      rel="noopener noreferrer"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className="relative w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200"
+      style={{
+        background: hovered ? `${social.brand}1f` : 'rgba(255,255,255,0.05)',
+        border: `1px solid ${hovered ? `${social.brand}66` : 'rgba(255,255,255,0.08)'}`,
+        color: hovered ? social.brand : '#94a3b8',
+        transform: hovered ? 'translateY(-3px) scale(1.12)' : 'none',
+        boxShadow: hovered ? `0 0 18px ${social.brand}55` : 'none',
+      }}
+    >
+      {social.icon}
+      {/* Name tooltip */}
+      <span
+        className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 rounded-md text-[10px] font-semibold whitespace-nowrap pointer-events-none transition-all duration-200"
+        style={{
+          background: 'rgba(10,1,24,0.95)',
+          border: `1px solid ${social.brand}55`,
+          color: social.brand,
+          opacity: hovered ? 1 : 0,
+          transform: `translateX(-50%) translateY(${hovered ? '0' : '4px'})`,
+          boxShadow: `0 4px 12px ${social.brand}33`,
+        }}
+      >
+        {social.name}
+      </span>
+    </a>
+  )
+}
 
 export default function Hero() {
   const [visibleLines, setVisibleLines] = useState(0)
@@ -106,6 +150,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.4fr_1fr] gap-5 items-center">
 
           {/* Panel 1: Code block */}
+          <Magnetic>
           <div className="glass-card p-5 h-full animated-border">
             <div className="flex items-center gap-1.5 mb-4">
               <span className="w-3 h-3 rounded-full bg-[#ff5f57]" />
@@ -132,8 +177,10 @@ export default function Hero() {
               ))}
             </pre>
           </div>
+          </Magnetic>
 
           {/* Panel 2: Main hero */}
+          <Magnetic strength={4} pull={7}>
           <div className="glass-card p-8 text-center animated-border">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium mb-6"
               style={{
@@ -179,20 +226,7 @@ export default function Hero() {
 
             <div className="flex justify-center gap-4 mb-7">
               {socials.map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  aria-label={s.name}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-violet-400 transition-all duration-200 hover:scale-110"
-                  style={{
-                    background: 'rgba(255,255,255,0.05)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                  }}
-                >
-                  {s.icon}
-                </a>
+                <SocialButton key={s.name} social={s} />
               ))}
             </div>
 
@@ -213,8 +247,10 @@ export default function Hero() {
               </svg>
             </a>
           </div>
+          </Magnetic>
 
           {/* Panel 3: Photo + Stats (right side, like the reference mockup) */}
+          <Magnetic>
           <div className="flex flex-col gap-4">
             {/* Photo card */}
             <div className="glass-card p-4 animated-border relative overflow-hidden">
@@ -230,8 +266,8 @@ export default function Hero() {
                 <img
                   src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/profile.png`}
                   alt="Umurzoq Topqonbayev"
-                  className="w-full h-full object-cover"
-                  style={{ filter: 'saturate(1.05) contrast(1.03)' }}
+                  className="w-full h-full object-contain"
+                  style={{ filter: 'saturate(1.05) contrast(1.03)', objectPosition: 'center' }}
                 />
                 {/* Cyan lightning effect overlay */}
                 <div className="absolute inset-0 opacity-30"
@@ -273,6 +309,7 @@ export default function Hero() {
               </div>
             </div>
           </div>
+          </Magnetic>
         </div>
       </div>
     </section>
