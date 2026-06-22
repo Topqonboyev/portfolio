@@ -128,11 +128,15 @@ export default function Hero() {
 
   useEffect(() => {
     if (visibleLines < codeLines.length) {
+      // Type the next line
       const timer = setTimeout(() => {
         setVisibleLines((v) => v + 1)
       }, 80)
       return () => clearTimeout(timer)
     }
+    // Finished typing — hold ~3.5s, then clear and retype from the top (loop)
+    const restart = setTimeout(() => setVisibleLines(0), 3500)
+    return () => clearTimeout(restart)
   }, [visibleLines])
 
   return (
