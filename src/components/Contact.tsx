@@ -140,9 +140,9 @@ export default function Contact() {
                   </svg>
                 ),
                 label: 'Email',
-                value: 'Umurzoquz08@gmail.com',
+                value: 'Topqonboyev@gmail.com',
                 color: '#7c3aed',
-                href: 'mailto:Umurzoquz08@gmail.com',
+                href: 'mailto:Topqonboyev@gmail.com',
               },
               {
                 icon: (
@@ -151,9 +151,9 @@ export default function Contact() {
                   </svg>
                 ),
                 label: 'Telegram',
-                value: '@TOPQONBAYEV_UMURZOQ',
+                value: '@TOPQONBOYEV,
                 color: '#06b6d4',
-                href: 'https://t.me/TOPQONBAYEV_UMURZOQ',
+                href: 'https://t.me/TOPQONBOYEV',
               },
               {
                 icon: (
