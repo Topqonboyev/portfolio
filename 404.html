@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Sahifa topilmadi | Topqonboyev Umurzoq</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2319091e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='24' fill='%23c084fc'%3E%26lt;T/%26gt;%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-404 {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .card-404 {
+            max-width: 520px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 22px;
+            padding: 44px 32px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+        }
+        .code-404 {
+            font-family: var(--font-heading);
+            font-size: clamp(64px, 14vw, 108px);
+            line-height: 1;
+            font-weight: 700;
+            background: var(--hero-name-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        .tag-404 {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent);
+            background: rgba(192, 132, 252, 0.14);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+        .card-404 h1 {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        .card-404 p {
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            margin-bottom: 26px;
+        }
+        .actions-404 {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+    </style>
+</head>
+<body>
+    <main class="page-404">
+        <div class="card-404">
+            <span class="tag-404">Error 404 · Not Found</span>
+            <div class="code-404">404</div>
+            <h1>Kechirasiz, sahifa topilmadi</h1>
+            <p>Siz qidirayotgan manzil ko‘chirilgan yoki mavjud emas. Asosiy portfolio sahifasiga qaytishingiz mumkin.</p>
+            <div class="actions-404">
+                <a href="index.html" class="btn btn-primary">Bosh sahifaga qaytish</a>
+                <a href="index.html#contact" class="btn btn-outline">Bog'lanish</a>
+            </div>
+        </div>
+    </main>
+    <script>
+        try {
+            const theme = localStorage.getItem('portfolio-theme');
+            if (theme === 'light' || theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', theme);
+            }
+        } catch (_) {}
+    </script>
+</body>
+</html>
